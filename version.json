@@ -1,10 +1,14 @@
 {
-  "version": "2.6.46",
-  "git_commit": "78ec3ea",
-  "package_url": "https://github.com/haitham200711/RadiusDeploy/releases/download/v2.6.46/radius-streamnet_2.6.46_amd64.deb",
+  "version": "2.6.47",
+  "git_commit": "76757a3",
+  "package_url": "https://github.com/haitham200711/RadiusDeploy/releases/download/v2.6.47/radius-streamnet_2.6.47_amd64.deb",
   "release_date": "2026-11-28",
-  "changelog": "release 2.6.46: a finished card tells the hotspot why (time expired / quota finished)",
+  "changelog": "release 2.6.47: subscriber and card search on Enter only",
   "notes": [
+    {
+      "version": "2.6.47",
+      "text": "- البحث في قايمة المشتركين وفي الكروت (تبويب الحزم وجوه الحزمة) مبقاش لايف: بيدوّر لما تدوس Enter بس. لو مسحت الخانة القايمة بترجع كاملة."
+    },
     {
       "version": "2.6.46",
       "text": "- كارت الكافيه/الهوتسبوت اللي خلص بقى الراديوس يقول السبب للراوتر: «انتهت مدة الكارت - Card time expired» أو «انتهت كوتة الكارت - Card quota finished»، فصفحة الهوتسبوت تكتب «كارتك منتهي» أو «كارتك منتهي كوته» بدل «الكود أو الباسورد غلط» (أو «الكارت ده مش صالح على الشبكة دي» على راوتر الكافيه). سياسة FreeRADIUS بتتطبّق مع التحديث."
@@ -160,10 +164,6 @@
     {
       "version": "2.6.8",
       "text": "- Cisco Switch: زرار «عزل البورت» (Port isolation = `switchport protected`) لكل بورت لوحده، مش بيظهر على بورتات الـ Trunk ولا الـ routed، والسيرفر كمان بيرفض عزل أي trunk. البورت المعزول عليه علامة «معزول» في عمود VLAN وزرار الدرع بيبقى ملوّن. البورتات المعزولة مش بتشوف بعض (L2) لكن بتوصل للـ uplink العادي. العزل على مستوى السويتش الواحد."
-    },
-    {
-      "version": "2.6.7",
-      "text": "- Cisco Switch: عمود «الوصف» بقى بيعرض الوصف الكامل اللي على البورت جوه السويتش (من `show interfaces description`، كان `show interfaces status` بيقطعه عند حوالي 18 حرف). اضغط على الوصف (أو قلم التعديل) تعدله، وبيتكتب في السويتش، والبحث بيدوّر فيه. الوصف الفاضي بيبان «اضغط للإضافة»."
     }
   ]
 }
