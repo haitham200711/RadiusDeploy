@@ -1,10 +1,14 @@
 {
-  "version": "2.6.57",
-  "git_commit": "b42ced0",
-  "package_url": "https://github.com/haitham200711/RadiusDeploy/releases/download/v2.6.57/radius-streamnet_2.6.57_amd64.deb",
+  "version": "2.6.58",
+  "git_commit": "79a18fa",
+  "package_url": "https://github.com/haitham200711/RadiusDeploy/releases/download/v2.6.58/radius-streamnet_2.6.58_amd64.deb",
   "release_date": "2026-11-29",
-  "changelog": "release 2.6.57: Vodafone Cash / InstaPay credits a manager or distributor by matching the sender number to his phone; reference number column in cash transactions",
+  "changelog": "release 2.6.58: a manager/distributor card batch is named by his username + date and time (no seconds), not editable",
   "notes": [
+    {
+      "version": "2.6.58",
+      "text": "- باتشات كروت المديرين والموزعين: اسم الباتش بقى مقفول ومينفعش يتعدل. بيتكتب تلقائي كده: يوزر المدير + تاريخ اليوم + الساعة اللي اتعمل فيها (من غير ثواني)، مثلًا «ahmed 2026-11-29 17:45»."
+    },
     {
       "version": "2.6.57",
       "text": "- فودافون كاش / إنستاباي للمديرين والموزعين: لو الرقم اللي حوّل هو نفس رقم الهاتف المكتوب على مدير أو موزع، المبلغ كله بينزل في رصيده تلقائي (ويتسجل في كشف حسابه «شحن كاش»). بيشتغل بس لمدير مفعّل ورصيده مش غير محدود، ولو الرقم مكتوب على أكتر من مدير بتستنى حد يشحنها بإيده. «استرجاع ومسح» بيسحب المبلغ من رصيد المدير تاني.\n- معاملات الكاش: عمود جديد «الرقم المرجعي» لكل معاملة، وعمود المشترك بقى «المشترك / المدير» ويبين المدير اللي اتشحن له."
@@ -160,10 +164,6 @@
     {
       "version": "2.6.19",
       "text": "- تصميم جديد لنافذة «صفحة الهوتسبوت» (عناوين أعمدة المنافذ والمناطق، كارت تفعيل التجربة، وجدول الكروت المستخدمة بحالات ملوّنة) — شكل فقط من غير تغيير في الوظائف."
-    },
-    {
-      "version": "2.6.18",
-      "text": "- خيار جديد في الإعدادات العامة: «التجديد التلقائي لما الجيجات تخلص». شغال = المشترك اللي تجديده التلقائي مفعّل بيتجدد لما الجيجات تخلص أو الوقت يخلص. مقفول (الافتراضي) = بيتجدد لما الوقت يخلص بس."
     }
   ]
 }
