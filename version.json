@@ -1,10 +1,14 @@
 {
-  "version": "2.6.54",
-  "git_commit": "5755e23",
-  "package_url": "https://github.com/haitham200711/RadiusDeploy/releases/download/v2.6.54/radius-streamnet_2.6.54_amd64.deb",
+  "version": "2.6.55",
+  "git_commit": "e66999c",
+  "package_url": "https://github.com/haitham200711/RadiusDeploy/releases/download/v2.6.55/radius-streamnet_2.6.55_amd64.deb",
   "release_date": "2026-11-29",
-  "changelog": "release 2.6.54: manual terminate follows the offer end action (address list / pool / offer); only a terminate offer rejects",
+  "changelog": "release 2.6.55: hotspot card status hides an ended card older than 24h or after the device logged in with something else",
   "notes": [
+    {
+      "version": "2.6.55",
+      "text": "- صفحة الهوتسبوت: رسالة «انتهى كارتك» مبقتش تفضل ظاهرة على طول. الكارت اللي خلص بيظهر بس لو خلص في آخر 24 ساعة، وبشرط إن الجهاز ما دخلش بعده بحاجة تانية (اشتراك أو كارت تاني)."
+    },
     {
       "version": "2.6.54",
       "text": "- زرار «إنهاء» اليدوي بقى بيتعامل زي انتهاء الوقت: المشترك بيمشي على إعداد العرض عند الانتهاء (أدريس ليست END / بول / عرض تاني). مش بيترفض غير لو العرض نفسه متظبط «إنهاء وقطع الاتصال»، وساعتها بتظهر «اشتراكك منتهي وقت». قبل كده «إنهاء» كان بيقطع المشترك دايمًا مهما كان العرض."
@@ -160,10 +164,6 @@
     {
       "version": "2.6.16",
       "text": "- تطبيق المشتركين 2.9 (build 19): زرار «تسجيل الدخول» بقى يشتغل باليوزر نيم بس (من غير كلمة مرور) للحسابات اللي من غير باسورد — السيرفر كان بيقبل ده من زمان (portal_login_username_only) لكن التطبيق كان بيعطّل الزرار لحد ما تكتب باسورد. الدخول التلقائي المحفوظ كمان بقى يشتغل لو الباسورد فاضي. الحساب اللي ليه باسورد لسه محتاج يكتبه.\n- لو السيرفر عليه تطبيق مخصص (زي Tal2aNet) لازم يتبني تاني بـ scripts/build_custom_apps.py ويترفع من لوحة التحكم عشان ياخد نفس التغيير (كود أعلى من 19)."
-    },
-    {
-      "version": "2.6.15",
-      "text": "- العروض: خانة الكوتة وخانة حجم السلفة جنبها اختيار الوحدة «جيجا / ميجا» — تكتب العدد بالميجا أو بالجيجا زي ما تحب (الكوتة الأقل من 1 جيجا بتظهر بالميجا تلقائي عند التعديل)."
     }
   ]
 }
