@@ -49,8 +49,14 @@ if [ -n "${LOCAL_DEB}" ] && [ -f "${LOCAL_DEB}" ]; then
     echo -e "${YELLOW}📁 استخدام الحزمة المحلية: ${LOCAL_DEB}${NC}"
     INSTALL_TARGET="${LOCAL_DEB}"
 else
-    GH_DEB_URL="https://github.com/haitham200711/RadiusDeploy/releases/download/v2.4.0/radius-streamnet_2.4.0_amd64.deb"
-    MIRROR_DEB_URL="https://197-164-101-4.sslip.io/dist/radius-streamnet_2.4.0_amd64.deb"
+    # always the latest release (was pinned to 2.4.0, so new installs got an old version without FreeRADIUS)
+    ver_of() { grep -m1 -oE '"version": *"[0-9]+\.[0-9]+\.[0-9]+"' | grep -oE '[0-9]+\.[0-9]+\.[0-9]+'; }
+    LATEST_VER="$(curl -fsSL --max-time 20 "https://raw.githubusercontent.com/haitham200711/RadiusDeploy/main/version.json?t=$(date +%s)" 2>/dev/null | ver_of || true)"
+    [ -n "${LATEST_VER}" ] || LATEST_VER="$(curl -fsSLk --max-time 20 https://197-164-101-4.sslip.io/dist/version.json 2>/dev/null | ver_of || true)"
+    LATEST_VER="${LATEST_VER:-2.6.68}"
+    echo -e "${YELLOW}   الإصدار: ${LATEST_VER}${NC}"
+    GH_DEB_URL="https://github.com/haitham200711/RadiusDeploy/releases/download/v${LATEST_VER}/radius-streamnet_${LATEST_VER}_amd64.deb"
+    MIRROR_DEB_URL="https://197-164-101-4.sslip.io/dist/radius-streamnet_${LATEST_VER}_amd64.deb"
     echo -e "${YELLOW}📥 2. جاري تنزيل أحدث حزمة محصنة من GitHub...${NC}"
     if ! curl -f -sSL -L -o "${TMP_DEB}" "${GH_DEB_URL}"; then
         echo -e "${YELLOW}🔄 جاري التنزيل من السيرفر البديل (Mirror)...${NC}"
