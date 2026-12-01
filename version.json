@@ -1,10 +1,14 @@
 {
-  "version": "2.6.71",
-  "git_commit": "5cba595",
-  "package_url": "https://github.com/haitham200711/RadiusDeploy/releases/download/v2.6.71/radius-streamnet_2.6.71_amd64.deb",
+  "version": "2.6.72",
+  "git_commit": "c7030ec",
+  "package_url": "https://github.com/haitham200711/RadiusDeploy/releases/download/v2.6.72/radius-streamnet_2.6.72_amd64.deb",
   "release_date": "2026-12-01",
-  "changelog": "release 2.6.71: subscriber edit form shows the current password (eye button), for admins with the sub_password permission",
+  "changelog": "release 2.6.72: SSTP background setup waits for apt (it failed once during a fresh install and stayed not installed)",
   "notes": [
+    {
+      "version": "2.6.72",
+      "text": "- SSTP على سيرفر جديد: تركيب SSTP (اللي بيشتغل في الخلفية بعد التثبيت) كان بيفشل لو التثبيت لسه بيركّب حاجات (apt شغال)، ويفضل «غير مركّبة» على طول من غير ما يحاول تاني. دلوقتي بيستنى لحد ما apt يخلص. السيرفر اللي فشل عنده بيحاول تاني لوحده مع أول تحديث. اتكشف عند عميل جديد."
+    },
     {
       "version": "2.6.71",
       "text": "- تعديل المشترك: خانة «كلمة المرور» بقى فيها باسورد المشترك الحالي، وزرار العين بيظهره — كانت بتيجي فاضية («فاضي = زي ما هو»). بيظهر بس للي معاه صلاحية «باسورد المشترك» زي عرض 360. لو ماغيّرتوش الحفظ بيسيبه زي ما هو."
@@ -160,10 +164,6 @@
     {
       "version": "2.6.33",
       "text": "- قايمة المشتركين: Enter في خانة البحث بقى ريفريش — بيقرا القايمة تاني على طول باللي مكتوب (اسم أو يوزر أو موبايل…)، حتى لو الكلام ماتغيّرش، من غير ما تستنى."
-    },
-    {
-      "version": "2.6.32",
-      "text": "- صفحة الهوتسبوت (الإعدادات): تاب جديد «حاولوا وهي مقفولة» — كل اللي طلب كارت «تجربة الإنترنت» وانت قافل الخاصية بيتسجل: رقم الموبايل، اسم الجهاز (من الـ DHCP بتاع الراوتر) والماك، والسيرفر اللي جاي منه، وعدد مرات المحاولة وأول وآخر مرة. فيه بحث ومسح لكل صف ومسح الكل. العميل لسه بيشوف «تجربة الإنترنت مقفولة دلوقتي» زي ما هي."
     }
   ]
 }
