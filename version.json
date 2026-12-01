@@ -1,10 +1,14 @@
 {
-  "version": "2.6.76",
-  "git_commit": "86fe039",
-  "package_url": "https://github.com/haitham200711/RadiusDeploy/releases/download/v2.6.76/radius-streamnet_2.6.76_amd64.deb",
+  "version": "2.6.77",
+  "git_commit": "daf2593",
+  "package_url": "https://github.com/haitham200711/RadiusDeploy/releases/download/v2.6.77/radius-streamnet_2.6.77_amd64.deb",
   "release_date": "2026-12-01",
-  "changelog": "release 2.6.76: subscribers page — the owner picks which columns stay pinned while scrolling sideways (one or more)",
+  "changelog": "release 2.6.77: ADV import reads the offer duration unit (months/years), not only the amount",
   "notes": [
+    {
+      "version": "2.6.77",
+      "text": "- نقل ADV القديم: مدة العروض بقت بتتقري بوحدتها (أيام أو شهور أو سنين). قبل كده العرض اللي مدته «1 شهر» في ADV كان بيدخل بصلاحية يوم واحد، فالتجديد كان بيزوّد يوم بدل شهر. لو استوردت قبل كده، اعمل الاستيراد تاني بعد التحديث والعروض بتتصلح لوحدها."
+    },
     {
       "version": "2.6.76",
       "text": "- صفحة المشتركين: تقدر تختار إنت أنهي أعمدة تفضل ثابتة لما تتحرك يمين وشمال في الجدول (عمود واحد أو أكتر). من «عرض/إخفاء» دوس على الدبوس جنب أي عمود — ومنهم «المشترك (اليوزر)» — والأعمدة المثبّتة بتتنقل أول الجدول جنب الرقم. الاختيار بيتحفظ على الجهاز، والافتراضي زي ما كان: اليوزر بس ثابت."
@@ -160,10 +164,6 @@
     {
       "version": "2.6.38",
       "text": "- أبلكيشن نقطة البيع 1.5: بيشتغل من أندرويد 7 (كان من 8) — عشان مكن Sunmi / Geidea اللي عليها أندرويد 7.1. على أندرويد 7 التحديث من جوه الأبلكيشن بيعتمد على «مصادر غير معروفة» في إعدادات الأمان."
-    },
-    {
-      "version": "2.6.37",
-      "text": "- صفحة Cisco Switch: زرار «SNMP + Telemetry» جنب كل سويتش بيظبطهم على السويتش لوحده من غير ما تكتب حاجة:\n  - SNMP: community للقراية بس (عشوائية لو مفيش واحدة متسجلة) مسموحة من عنوان اللوحة بس (ACL اسمها SN-SNMP) + `snmp-server ifindex persist`، وبتتسجل في اللوحة، وبعدها اللوحة بتقرا منه مرة عشان تتأكد إنه شغال.\n  - Telemetry (IOS XE 16.6 وأحدث بس): `netconf-yang`، ولو مفيش `aaa new-model` بيضيفه مع الدخول بيوزرات السويتش (local) — بس لو يوزر اللوحة local و privilege 15. قبل الحفظ بيجرب دخول جديد، ولو فشل بيرجّع كل حاجة زي ما كانت. السويتشات القديمة (2960S / 2350) بتتساب على SNMP.\n  - `write memory` في الآخر لو كل حاجة اشتغلت، وبيعرضلك كل خطوة عملها. بيتسجل في سجل العمليات."
     }
   ]
 }
