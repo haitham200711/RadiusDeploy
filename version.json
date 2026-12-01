@@ -1,10 +1,14 @@
 {
-  "version": "2.6.72",
-  "git_commit": "c7030ec",
-  "package_url": "https://github.com/haitham200711/RadiusDeploy/releases/download/v2.6.72/radius-streamnet_2.6.72_amd64.deb",
+  "version": "2.6.73",
+  "git_commit": "26491f2",
+  "package_url": "https://github.com/haitham200711/RadiusDeploy/releases/download/v2.6.73/radius-streamnet_2.6.73_amd64.deb",
   "release_date": "2026-12-01",
-  "changelog": "release 2.6.72: SSTP background setup waits for apt (it failed once during a fresh install and stayed not installed)",
+  "changelog": "release 2.6.73: installer and freeradius.sh wait for the apt lock (the SSTP background setup made the Caddy install fail silently)",
   "notes": [
+    {
+      "version": "2.6.73",
+      "text": "- رابط التثبيت: تركيب SSTP اللي بيشتغل في الخلفية كان ساعات بيمسك apt في نفس الوقت اللي التثبيت بيركّب فيه Caddy (أو FreeRADIUS)، فالتركيب ده كان بيفشل بصمت واللوحة تطلع من غير SSL. دلوقتي كل أوامر apt في التثبيت و FreeRADIUS بتستنى لحد ما apt يفضى بدل ما تفشل. اتكشف وإحنا بنثبت عميل جديد."
+    },
     {
       "version": "2.6.72",
       "text": "- SSTP على سيرفر جديد: تركيب SSTP (اللي بيشتغل في الخلفية بعد التثبيت) كان بيفشل لو التثبيت لسه بيركّب حاجات (apt شغال)، ويفضل «غير مركّبة» على طول من غير ما يحاول تاني. دلوقتي بيستنى لحد ما apt يخلص. السيرفر اللي فشل عنده بيحاول تاني لوحده مع أول تحديث. اتكشف عند عميل جديد."
@@ -160,10 +164,6 @@
     {
       "version": "2.6.34",
       "text": "- سويتشات Cisco: خانة «SNMP Community» في إعدادات كل سويتش. لو متسجلة، السحب على البورتات (عدادات 64-bit) والبروسيسور بيتقروا بـ SNMP بدل أوامر SSH كل ثانية — أسرع وأخف كتير على بروسيسور السويتش (خصوصاً 2960S و 2350 و 3650). لو السويتش مبيردش على SNMP بيرجع لـ SSH لوحده ويجرب SNMP تاني كل دقيقة. SSH فاضل للتحكم (تقفيل وفتح البورتات وغيره) وللكابلات. السويتش اللي عليه SNMP بيظهر جنبه «SNMP» في القايمة.\n  على السويتش: `snmp-server community <كلمة> RO <ACL فيها IP اللوحة>`."
-    },
-    {
-      "version": "2.6.33",
-      "text": "- قايمة المشتركين: Enter في خانة البحث بقى ريفريش — بيقرا القايمة تاني على طول باللي مكتوب (اسم أو يوزر أو موبايل…)، حتى لو الكلام ماتغيّرش، من غير ما تستنى."
     }
   ]
 }
