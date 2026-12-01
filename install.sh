@@ -29,8 +29,8 @@ LOCAL_DEB="$(ls -t ./radius-streamnet_*.deb 2>/dev/null | head -n 1 || true)"
 TMP_DEB="/tmp/radius-streamnet_latest.deb"
 
 echo -e "${YELLOW}📦 1. تحديث الحزم وتثبيت التبعيات الأساسية (MariaDB, Curl, Systemd)...${NC}"
-apt-get update -y
-DEBIAN_FRONTEND=noninteractive apt-get install -y mariadb-server curl systemd libssl-dev ca-certificates fail2ban python3-pil python3-reportlab python3-qrcode python3-pip fonts-dejavu-core fonts-liberation
+apt-get -o DPkg::Lock::Timeout=900 update -y
+DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=900 install -y mariadb-server curl systemd libssl-dev ca-certificates fail2ban python3-pil python3-reportlab python3-qrcode python3-pip fonts-dejavu-core fonts-liberation
 
 # Ensure MariaDB is running and create streamnet database & socket user
 systemctl start mariadb >/dev/null 2>&1 || systemctl start mysql >/dev/null 2>&1 || true
@@ -66,7 +66,7 @@ else
 fi
 
 echo -e "${YELLOW}⚙️  3. جاري تثبيت الحزمة وتهيئة النظام...${NC}"
-dpkg -i "${INSTALL_TARGET}" || apt-get install -f -y
+dpkg -i "${INSTALL_TARGET}" || apt-get -o DPkg::Lock::Timeout=900 install -f -y
 
 if [ "${INSTALL_TARGET}" = "${TMP_DEB}" ]; then
     rm -f "${TMP_DEB}"
@@ -167,11 +167,11 @@ echo -e "${YELLOW}🌐 5. إعداد وتثبيت خادم Caddy وتفعيل ش
 
 # Install Caddy if not installed
 if ! command -v caddy >/dev/null 2>&1; then
-    apt-get install -y debian-keyring debian-archive-keyring apt-transport-https curl gnupg >/dev/null 2>&1 || true
+    apt-get -o DPkg::Lock::Timeout=900 install -y debian-keyring debian-archive-keyring apt-transport-https curl gnupg >/dev/null 2>&1 || true
     curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg --yes 2>/dev/null || true
     curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' | tee /etc/apt/sources.list.d/caddy-stable.list >/dev/null 2>&1 || true
-    apt-get update -y >/dev/null 2>&1 || true
-    apt-get install -y caddy >/dev/null 2>&1 || true
+    apt-get -o DPkg::Lock::Timeout=900 update -y >/dev/null 2>&1 || true
+    apt-get -o DPkg::Lock::Timeout=900 install -y caddy >/dev/null 2>&1 || true
 fi
 
 # Configure Caddy reverse proxy with Auto SSL
