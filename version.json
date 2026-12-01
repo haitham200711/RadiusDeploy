@@ -1,10 +1,14 @@
 {
-  "version": "2.6.73",
-  "git_commit": "26491f2",
-  "package_url": "https://github.com/haitham200711/RadiusDeploy/releases/download/v2.6.73/radius-streamnet_2.6.73_amd64.deb",
+  "version": "2.6.74",
+  "git_commit": "0cf1ae1",
+  "package_url": "https://github.com/haitham200711/RadiusDeploy/releases/download/v2.6.74/radius-streamnet_2.6.74_amd64.deb",
   "release_date": "2026-12-01",
-  "changelog": "release 2.6.73: installer and freeradius.sh wait for the apt lock (the SSTP background setup made the Caddy install fail silently)",
+  "changelog": "release 2.6.74: «إشعار على التطبيق» in tools — push a message to the subscribers who use the Android app (its background check shows it)",
   "notes": [
+    {
+      "version": "2.6.74",
+      "text": "- «إشعار على التطبيق» في الأدوات: تختار المشتركين بنفس الشروط (أو كلهم من غير شروط)، تكتب عنوان ورسالة، والإشعار بيظهر فوق على موبايل كل واحد فيهم عامل دخول على تطبيق المشترك — حتى لو التطبيق مقفول — زي أي إشعار، وبيفضل في «الإشعارات» جوه التطبيق.\n  - قبل الإرسال بيبين كام واحد من اللي اخترتهم عندهم التطبيق (اللي التطبيق بتاعه كلّم السيرفر آخر 30 يوم).\n  - التطبيق بيشيك في الخلفية كل حوالي ربع ساعة، فالإشعار بيوصل خلال ربع ساعة تقريبًا (وممكن أكتر شوية لو الموبايل في توفير البطارية).\n  - شغال مع نسخ التطبيق الموجودة من غير تحديث. العدد بيبدأ من صفر ويزيد مع أول ما تطبيقات المشتركين تكلّم السيرفر بعد التحديث.\n  - الإرسال بيتسجل في سجل العمليات."
+    },
     {
       "version": "2.6.73",
       "text": "- رابط التثبيت: تركيب SSTP اللي بيشتغل في الخلفية كان ساعات بيمسك apt في نفس الوقت اللي التثبيت بيركّب فيه Caddy (أو FreeRADIUS)، فالتركيب ده كان بيفشل بصمت واللوحة تطلع من غير SSL. دلوقتي كل أوامر apt في التثبيت و FreeRADIUS بتستنى لحد ما apt يفضى بدل ما تفشل. اتكشف وإحنا بنثبت عميل جديد."
@@ -160,10 +164,6 @@
     {
       "version": "2.6.35",
       "text": "- سويتشات Cisco: اختيار «Streaming Telemetry» في إعدادات كل سويتش (IOS XE 16.6 وأحدث زي 3650 / 3850 / 9000). لو متعلم عليه، اللوحة بتفتح جلسة NETCONF واحدة (بورت 830) والسويتش هو اللي بيبعت عدادات البورتات كل ثانية والبروسيسور كل 10 ثواني من غير ما اللوحة تسأله. لو مش شغال (netconf-yang مقفول أو السويتش قفل الجلسة) بيرجع لـ SNMP ثم SSH لوحده ويجرب تاني كل دقيقة. السويتش اللي عليه Telemetry بيظهر جنبه «Telemetry» في القايمة.\n  على السويتش: `aaa new-model` + `aaa authentication login default local` + `aaa authorization exec default local` + `netconf-yang`، واليوزر privilege 15."
-    },
-    {
-      "version": "2.6.34",
-      "text": "- سويتشات Cisco: خانة «SNMP Community» في إعدادات كل سويتش. لو متسجلة، السحب على البورتات (عدادات 64-bit) والبروسيسور بيتقروا بـ SNMP بدل أوامر SSH كل ثانية — أسرع وأخف كتير على بروسيسور السويتش (خصوصاً 2960S و 2350 و 3650). لو السويتش مبيردش على SNMP بيرجع لـ SSH لوحده ويجرب SNMP تاني كل دقيقة. SSH فاضل للتحكم (تقفيل وفتح البورتات وغيره) وللكابلات. السويتش اللي عليه SNMP بيظهر جنبه «SNMP» في القايمة.\n  على السويتش: `snmp-server community <كلمة> RO <ACL فيها IP اللوحة>`."
     }
   ]
 }
