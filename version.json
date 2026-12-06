@@ -1,10 +1,14 @@
 {
-  "version": "2.6.108",
-  "git_commit": "8705d56",
-  "package_url": "https://github.com/haitham200711/RadiusDeploy/releases/download/v2.6.108/radius-streamnet_2.6.108_amd64.deb",
+  "version": "2.6.109",
+  "git_commit": "cebb58d",
+  "package_url": "https://github.com/haitham200711/RadiusDeploy/releases/download/v2.6.109/radius-streamnet_2.6.109_amd64.deb",
   "release_date": "2026-12-06",
-  "changelog": "release 2.6.108: radacct usage index so the subscribers list stops reading every session from disk",
+  "changelog": "release 2.6.109: cloud-server hardening in the installer and every update (swap, MariaDB Restart=always, snapd/LXD out, extras masked)",
   "notes": [
+    {
+      "version": "2.6.109",
+      "text": "- تحسينات حماية السيرفر في المثبّت وفي كل تحديث (`/usr/lib/streamnet/harden.sh`، بيشتغل في الخلفية بعد ما التحديث يخلص، والسجل في `/var/log/streamnet-harden.log`). اتعملت بعد وقعة سيرفر هيثم عبدالظاهر يوم 3 ديسمبر، لما الذاكرة خلصت وقاعدة البيانات وقعت 4 ساعات:\n  - swap 2 جيجا للسيرفر اللي مالوش swap خالص (لو فيه 5 جيجا فاضيين على الأقل)، و`vm.swappiness=10`.\n  - MariaDB ترجع لوحدها بعد 10 ثواني لو وقعت لأي سبب (`Restart=always`).\n  - snapd وLXD بيتشالوا، بس لو مفيش أي برنامج تاني على snap ولا أي container في LXD.\n  - multipathd (لو مفيش هارد بيستخدمه) وpackagekit وnetworkd-dispatcher بيتقفلوا.\n  - رسايل التحديثات والإعلانات (motd-news وupdate-notifier وESM وua-timer) بتتقفل، وملفاتها بتتنقل لـ `/root/cleanup-backup-<التاريخ>`.\n  - تحديثات الأمان التلقائية بتفضل شغالة."
+    },
     {
       "version": "2.6.108",
       "text": "- صفحة المشتركين بقت تفتح بسرعة على السيرفرات اللي فيها جلسات كتير: الجدول بيحسب استهلاك كل مشترك وآخر اتصال ليه من كل جلساته القديمة، وده كان بيقرا كل جلسة من الهارد (على سيرفر علي، 2.2 مليون جلسة: 3 ثواني لصفحة 10 مشتركين و31 ثانية لـ 100). اتضاف فهرس على `radacct` فيه كل الأعمدة اللي الحساب ده محتاجها، فالحساب بيقرا من الفهرس بس. الفهرس بيتبني لوحده في الخلفية بعد التحديث من غير ما يقفل الجدول (حوالي 70 بايت للجلسة)."
@@ -160,10 +164,6 @@
     {
       "version": "2.6.70",
       "text": "- استيراد ADV (مشكلة نقل من ADV القديم): عند عميل جديد كل المشتركين (1205) دخلوا من غير تاريخ انتهاء فظهروا كلهم منتهيين. السبب إن نسخة ADV عنده جدول userinfo فيه 102 عمود (عمود زيادة last_check_date قبل exp_time)، والاستيراد كان بيقرا الخانات بمكانها الثابت (نسخة 101 عمود) فقرا تاريخ الانتهاء والسرعات والـ DNS والإنستاباي والفواتير من أعمدة غلط. دلوقتي الاستيراد بيقرا أسماء الأعمدة من الباك أب نفسه وياخد كل خانة باسمها، فأي نسخة ADV بتتنقل صح. لو اسم عمود مش موجود بيرجع للمكان القديم.\n  - الحل للي اتنقل غلط: استورد نفس الباك أب تاني بعد التحديث — بيحدّث نفس المشتركين ومش بيكررهم."
-    },
-    {
-      "version": "2.6.69",
-      "text": "- رابط التثبيت (install.sh) كان مثبّت على إصدار 2.4.0، فأي سيرفر جديد كان بيتثبت عليه نسخة قديمة جدًا ومن غير FreeRADIUS. دلوقتي بياخد آخر إصدار من version.json (ولو GitHub مش متاح من سيرفر النسخ). اتكشف وإحنا بنثبت عميل جديد."
     }
   ]
 }
