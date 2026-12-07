@@ -1,9 +1,9 @@
 {
-  "version": "2.6.110",
-  "git_commit": "3f137ac",
-  "package_url": "https://github.com/haitham200711/RadiusDeploy/releases/download/v2.6.110/radius-streamnet_2.6.110_amd64.deb",
+  "version": "2.6.111",
+  "git_commit": "74f454d",
+  "package_url": "https://github.com/haitham200711/RadiusDeploy/releases/download/v2.6.111/radius-streamnet_2.6.111_amd64.deb",
   "release_date": "2026-12-07",
-  "changelog": "release 2.6.110: usage by service shows «مواقع عامة» and «أخرى» as one line «مواقع عامة»",
+  "changelog": "release 2.6.111: «المجلة» — a local server free from the GB, open only to the chosen subscribers (MAJALLA address list)",
   "notes": [
     {
       "version": "2.6.109",
