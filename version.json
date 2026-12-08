@@ -1,9 +1,9 @@
 {
-  "version": "2.6.111",
-  "git_commit": "74f454d",
-  "package_url": "https://github.com/haitham200711/RadiusDeploy/releases/download/v2.6.111/radius-streamnet_2.6.111_amd64.deb",
-  "release_date": "2026-12-07",
-  "changelog": "release 2.6.111: «المجلة» — a local server free from the GB, open only to the chosen subscribers (MAJALLA address list)",
+  "version": "2.6.112",
+  "git_commit": "db5a92d",
+  "package_url": "https://github.com/haitham200711/RadiusDeploy/releases/download/v2.6.112/radius-streamnet_2.6.112_amd64.deb",
+  "release_date": "2026-12-08",
+  "changelog": "release 2.6.112: the end-page advance switch really closes the advance",
   "notes": [
     {
       "version": "2.6.109",
