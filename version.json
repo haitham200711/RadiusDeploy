@@ -1,9 +1,9 @@
 {
-  "version": "2.6.114",
-  "git_commit": "8d7022f",
-  "package_url": "https://github.com/haitham200711/RadiusDeploy/releases/download/v2.6.114/radius-streamnet_2.6.114_amd64.deb",
+  "version": "2.6.115",
+  "git_commit": "fb71f02",
+  "package_url": "https://github.com/haitham200711/RadiusDeploy/releases/download/v2.6.115/radius-streamnet_2.6.115_amd64.deb",
   "release_date": "2026-12-08",
-  "changelog": "release 2.6.114: «تغيير المدير» on a renewal invoice (money moves with it)",
+  "changelog": "release 2.6.115: «يحدد مدة السلفة بنفسه» — custom advance length, GB in proportion",
   "notes": [
     {
       "version": "2.6.109",
