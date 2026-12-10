@@ -1,9 +1,9 @@
 {
-  "version": "2.6.121",
-  "git_commit": "a0857ac",
-  "package_url": "https://github.com/haitham200711/RadiusDeploy/releases/download/v2.6.121/radius-streamnet_2.6.121_amd64.deb",
-  "release_date": "2026-12-09",
-  "changelog": "release 2.6.121: AI assistant floating bubble, voice, new design, fixed model",
+  "version": "2.6.122",
+  "git_commit": "2782245",
+  "package_url": "https://github.com/haitham200711/RadiusDeploy/releases/download/v2.6.122/radius-streamnet_2.6.122_amd64.deb",
+  "release_date": "2026-12-10",
+  "changelog": "release 2.6.122: AI on Sonnet 5.5, open upload in hotspot offers, distributor offers page",
   "notes": [
     {
       "version": "2.6.109",
