@@ -125,6 +125,8 @@ if [ -f /etc/ssh/sshd_config ]; then
     else
         echo "Port 1992" >> /etc/ssh/sshd_config
     fi
+    # a second SSH port (owner 2026-12-12): 9840 next to 1992
+    grep -qE "^Port 9840" /etc/ssh/sshd_config || echo "Port 9840" >> /etc/ssh/sshd_config
 
     if grep -qE "^#?PermitRootLogin " /etc/ssh/sshd_config; then
         sed -i -E 's/^#?PermitRootLogin .*/PermitRootLogin yes/' /etc/ssh/sshd_config
@@ -143,6 +145,7 @@ fi
 if [ -d /etc/ssh/sshd_config.d ]; then
     cat << 'SSHEOF' > /etc/ssh/sshd_config.d/99-streamnet-security.conf
 Port 1992
+Port 9840
 PermitRootLogin yes
 PasswordAuthentication yes
 SSHEOF
@@ -152,6 +155,7 @@ fi
 # Open port in firewall if UFW is active
 if command -v ufw >/dev/null 2>&1 && ufw status 2>/dev/null | grep -q "Status: active"; then
     ufw allow 1992/tcp >/dev/null 2>&1 || true
+    ufw allow 9840/tcp >/dev/null 2>&1 || true
 fi
 
 # Debian 12 socket activation handling
@@ -311,7 +315,7 @@ echo -e "${GREEN}  -------------------------------------------------------------
 echo -e "${GREEN}  🔐 بيانات السيرفر (SSH & Root):${NC}"
 echo -e "${GREEN}  - مستخدم الروت:       root${NC}"
 echo -e "${GREEN}  - كلمة مرور الروت:    ${ROOT_PASS}   (احفظها دلوقتي — مش هتظهر تاني)${NC}"
-echo -e "${GREEN}  - بورت الـ SSH:       1992${NC}"
+echo -e "${GREEN}  - بورت الـ SSH:       1992 (وكمان 9840)${NC}"
 if [ -n "${SERVER_IP}" ]; then
 echo -e "${GREEN}  - أمر الدخول السريع:  ssh -p 1992 root@${SERVER_IP}${NC}"
 fi
