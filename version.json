@@ -1,10 +1,14 @@
 {
-  "version": "2.6.187",
-  "git_commit": "c260474",
-  "package_url": "https://github.com/haitham200711/RadiusDeploy/releases/download/v2.6.187/radius-streamnet_2.6.187_amd64.deb",
-  "release_date": "2026-12-19",
+  "version": "2.6.188",
+  "git_commit": "b16571b",
+  "package_url": "https://github.com/haitham200711/RadiusDeploy/releases/download/v2.6.188/radius-streamnet_2.6.188_amd64.deb",
+  "release_date": "2026-12-20",
   "changelog": "- تحديثات أمنية.",
   "notes": [
+    {
+      "version": "2.6.188",
+      "text": "- تحديثات أمنية."
+    },
     {
       "version": "2.6.187",
       "text": "- تحديثات أمنية."
@@ -160,10 +164,6 @@
     {
       "version": "2.6.149",
       "text": "- تطبيق المشتركين 3.12: الانستا باي بيعرض المبلغ بدون قروش (والسيرفر بيطابق التحويل بالمبلغ واسم المرسل)."
-    },
-    {
-      "version": "2.6.148",
-      "text": "- تطبيق الكاش 2.13: نفس شكل التصميم الجديد بالحرف (الرئيسية، المعاملات، الإجماليات، الرسائل، الإعدادات) ولوجو جديد (محفظة بكروت)."
     }
   ]
 }
