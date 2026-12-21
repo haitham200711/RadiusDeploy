@@ -24,13 +24,85 @@ if [ ! -f /etc/debian_version ]; then
     exit 1
 fi
 
+
+# ---------------------------------------------------------------------------
+# Preflight: adapt to the server this lands on (memory, swap, disk, apt locks, interrupted dpkg)
+# ---------------------------------------------------------------------------
+export DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a NEEDRESTART_SUSPEND=1 APT_LISTCHANGES_FRONTEND=none
+APT_OPTS="-o DPkg::Lock::Timeout=900 -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold -o Acquire::Retries=5"
+
+MEM_MB="$(awk '/MemTotal/{print int($2/1024)}' /proc/meminfo 2>/dev/null || echo 0)"
+SWAP_MB="$(awk '/SwapTotal/{print int($2/1024)}' /proc/meminfo 2>/dev/null || echo 0)"
+FREE_MB="$(df -Pm / 2>/dev/null | awk 'NR==2{print $4}')"; FREE_MB="${FREE_MB:-0}"
+echo -e "${YELLOW}🔎 فحص السيرفر: رام ${MEM_MB}MB، swap ${SWAP_MB}MB، مساحة فاضية ${FREE_MB}MB${NC}"
+
+if [ "${FREE_MB}" -lt 2500 ]; then
+    echo -e "${RED}❌ المساحة الفاضية على القرص (${FREE_MB}MB) أقل من 2.5GB — النظام مش هيتثبت. وسّع القرص أو فضّي مساحة وشغّل المثبت تاني.${NC}"
+    exit 1
+fi
+
+# swap: a small server gets one so apt / MariaDB are not killed by the OOM killer
+if [ "$((MEM_MB + SWAP_MB))" -lt 3000 ] && ! swapon --show 2>/dev/null | grep -q '/swapfile'; then
+    NEED_MB=$((3000 - MEM_MB - SWAP_MB)); [ "${NEED_MB}" -lt 1024 ] && NEED_MB=1024; [ "${NEED_MB}" -gt 4096 ] && NEED_MB=4096
+    # keep at least 1.5GB of the disk free after the swap file
+    while [ "${NEED_MB}" -gt 512 ] && [ "$((FREE_MB - NEED_MB))" -lt 1500 ]; do NEED_MB=$((NEED_MB / 2)); done
+    if [ ! -f /swapfile ] && [ "${NEED_MB}" -ge 512 ]; then
+        echo -e "${YELLOW}💾 الرام قليلة — إنشاء swap ${NEED_MB}MB...${NC}"
+        if fallocate -l "${NEED_MB}M" /swapfile 2>/dev/null || dd if=/dev/zero of=/swapfile bs=1M count="${NEED_MB}" status=none 2>/dev/null; then
+            chmod 600 /swapfile
+            if mkswap /swapfile >/dev/null 2>&1 && swapon /swapfile 2>/dev/null; then
+                grep -q '^/swapfile ' /etc/fstab 2>/dev/null || echo '/swapfile none swap sw 0 0' >> /etc/fstab
+            else
+                rm -f /swapfile
+                echo -e "${YELLOW}⚠️  تعذّر تفعيل الـ swap على السيرفر ده (حاوية؟) — هكمّل من غيره${NC}"
+            fi
+        fi
+    elif [ -f /swapfile ]; then
+        swapon /swapfile 2>/dev/null || true
+    fi
+    SWAP_MB="$(awk '/SwapTotal/{print int($2/1024)}' /proc/meminfo 2>/dev/null || echo 0)"
+fi
+sysctl -w vm.swappiness=20 >/dev/null 2>&1 || true
+
+# a small server gets a small MariaDB (before it is installed, so its first start fits in memory)
+if [ "${MEM_MB}" -lt 1800 ]; then
+    mkdir -p /etc/mysql/mariadb.conf.d
+    cat > /etc/mysql/mariadb.conf.d/99-streamnet-lowmem.cnf <<'MYEOF'
+[mysqld]
+innodb_buffer_pool_size = 96M
+innodb_log_buffer_size = 8M
+performance_schema = OFF
+max_connections = 80
+key_buffer_size = 8M
+table_open_cache = 400
+MYEOF
+fi
+
+# finish anything a previous (interrupted) run left half-installed, and wait for apt to be free
+pkill -f unattended-upgrade >/dev/null 2>&1 || true
+dpkg --configure -a >/dev/null 2>&1 || true
+apt-get ${APT_OPTS} install -f -y >/dev/null 2>&1 || true
+
+# apt with retries: repairs dpkg and tries again instead of stopping on the first hiccup
+aptr() {
+    local n
+    for n in 1 2 3 4; do
+        if apt-get ${APT_OPTS} "$@"; then return 0; fi
+        echo -e "${YELLOW}⚠️  محاولة ${n} فشلت — إصلاح وإعادة...${NC}"
+        dpkg --configure -a >/dev/null 2>&1 || true
+        apt-get ${APT_OPTS} install -f -y >/dev/null 2>&1 || true
+        sleep $((n * 5))
+    done
+    return 1
+}
+
 # Detect if local .deb exists in current folder, otherwise download
 LOCAL_DEB="$(ls -t ./radius-streamnet_*.deb 2>/dev/null | head -n 1 || true)"
 TMP_DEB="/tmp/radius-streamnet_latest.deb"
 
 echo -e "${YELLOW}📦 1. تحديث الحزم وتثبيت التبعيات الأساسية (MariaDB, Curl, Systemd)...${NC}"
-apt-get -o DPkg::Lock::Timeout=900 update -y
-DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=900 install -y mariadb-server curl systemd libssl-dev ca-certificates fail2ban python3-pil python3-reportlab python3-qrcode python3-pip fonts-dejavu-core fonts-liberation
+aptr update -y
+aptr install -y mariadb-server curl systemd libssl-dev ca-certificates fail2ban python3-pil python3-reportlab python3-qrcode python3-pip fonts-dejavu-core fonts-liberation || { echo -e "${RED}❌ تعذّر تثبيت المتطلبات (تأكد من الإنترنت والمساحة) — شغّل المثبت تاني${NC}"; exit 1; }
 
 # Ensure MariaDB is running and create streamnet database & socket user
 systemctl start mariadb >/dev/null 2>&1 || systemctl start mysql >/dev/null 2>&1 || true
@@ -58,15 +130,23 @@ else
     GH_DEB_URL="https://github.com/haitham200711/RadiusDeploy/releases/download/v${LATEST_VER}/radius-streamnet_${LATEST_VER}_amd64.deb"
     MIRROR_DEB_URL="https://197-164-101-4.sslip.io/dist/radius-streamnet_${LATEST_VER}_amd64.deb"
     echo -e "${YELLOW}📥 2. جاري تنزيل أحدث حزمة محصنة من GitHub...${NC}"
-    if ! curl -f -sSL -L -o "${TMP_DEB}" "${GH_DEB_URL}"; then
+    deb_ok() { [ -s "${TMP_DEB}" ] && dpkg-deb -I "${TMP_DEB}" >/dev/null 2>&1; }
+    rm -f "${TMP_DEB}"
+    curl -f -sSL -L --retry 5 --retry-delay 5 --retry-all-errors --connect-timeout 20 -C - -o "${TMP_DEB}" "${GH_DEB_URL}" || true
+    if ! deb_ok; then
         echo -e "${YELLOW}🔄 جاري التنزيل من السيرفر البديل (Mirror)...${NC}"
-        curl -f -k -sSL -L -o "${TMP_DEB}" "${MIRROR_DEB_URL}"
+        rm -f "${TMP_DEB}"
+        curl -f -k -sSL -L --retry 5 --retry-delay 5 --retry-all-errors --connect-timeout 20 -C - -o "${TMP_DEB}" "${MIRROR_DEB_URL}" || true
+    fi
+    if ! deb_ok; then
+        echo -e "${RED}❌ فشل تنزيل الحزمة (الإنترنت أو GitHub) — شغّل المثبت تاني${NC}"
+        exit 1
     fi
     INSTALL_TARGET="${TMP_DEB}"
 fi
 
 echo -e "${YELLOW}⚙️  3. جاري تثبيت الحزمة وتهيئة النظام...${NC}"
-dpkg -i "${INSTALL_TARGET}" || apt-get -o DPkg::Lock::Timeout=900 install -f -y
+dpkg -i "${INSTALL_TARGET}" || aptr install -f -y || { echo -e "${RED}❌ فشل تثبيت الحزمة${NC}"; exit 1; }
 
 if [ "${INSTALL_TARGET}" = "${TMP_DEB}" ]; then
     rm -f "${TMP_DEB}"
@@ -288,6 +368,16 @@ else
         sed -i "s/^SN_LISTEN=.*/SN_LISTEN=0.0.0.0:${CUSTOM_PORT}/" /etc/streamnet/streamnet.env
         systemctl restart streamnet.service || true
     fi
+fi
+
+
+# make sure the panel is really up (one restart + a look at the log if not)
+for i in $(seq 30); do systemctl is-active --quiet streamnet.service && break; sleep 2; done
+if ! systemctl is-active --quiet streamnet.service; then
+    echo -e "${YELLOW}⚠️  الخدمة لم تعمل — إعادة تشغيل...${NC}"
+    systemctl restart streamnet.service >/dev/null 2>&1 || true
+    sleep 8
+    systemctl is-active --quiet streamnet.service || { echo -e "${RED}❌ الخدمة لا تعمل. آخر السجل:${NC}"; journalctl -u streamnet.service -n 15 --no-pager 2>/dev/null || true; }
 fi
 
 ADMIN_PASS=""
