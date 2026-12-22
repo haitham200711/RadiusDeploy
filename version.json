@@ -1,10 +1,14 @@
 {
-  "version": "2.6.199",
-  "git_commit": "ab5bc21",
-  "package_url": "https://github.com/haitham200711/RadiusDeploy/releases/download/v2.6.199/radius-streamnet_2.6.199_amd64.deb",
+  "version": "2.6.200",
+  "git_commit": "00712a6",
+  "package_url": "https://github.com/haitham200711/RadiusDeploy/releases/download/v2.6.200/radius-streamnet_2.6.200_amd64.deb",
   "release_date": "2026-12-22",
   "changelog": "- تحديثات أمنية.",
   "notes": [
+    {
+      "version": "2.6.200",
+      "text": "- تحديثات أمنية."
+    },
     {
       "version": "2.6.199",
       "text": "- تحديثات أمنية."
@@ -160,10 +164,6 @@
     {
       "version": "2.6.161",
       "text": "- تطبيق المشتركين 3.22: سكان الشبكة بيكتب الشركة المصنّعة من الماك (من قايمة IEEE جوه التطبيق) وعنوان صفحة الجهاز لو ليه صفحة."
-    },
-    {
-      "version": "2.6.160",
-      "text": "- المحاسبة الخاصة في تطبيق المشتركين وصفحة العميل: سعر المشترك بعد الخصم بيظهر في شاشات الدفع وتغيير الباقة، والتجديد من الرصيد بيتحاسب بيه.\n- تطبيق المشتركين 3.20: سكان الشبكة بيجيب أسامي الأجهزة من الراوتر (DNS) و mDNS."
     }
   ]
 }
