@@ -325,6 +325,9 @@ CADDYIP
 # address needs no setting): no redirect to https there; the internet gets 403 on this site
 http:// {
     @lan remote_ip 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 127.0.0.1
+    handle /api/router/pfsense {
+        reverse_proxy 127.0.0.1:8080
+    }
     handle @lan {
         reverse_proxy 127.0.0.1:8080 {
             header_up X-SN-Via lan-http
