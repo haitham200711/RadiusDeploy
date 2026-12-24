@@ -1,10 +1,14 @@
 {
-  "version": "2.6.214",
-  "git_commit": "ed3cc38",
-  "package_url": "https://github.com/haitham200711/RadiusDeploy/releases/download/v2.6.214/radius-streamnet_2.6.214_amd64.deb",
+  "version": "2.6.215",
+  "git_commit": "be9e2d5",
+  "package_url": "https://github.com/haitham200711/RadiusDeploy/releases/download/v2.6.215/radius-streamnet_2.6.215_amd64.deb",
   "release_date": "2026-12-24",
   "changelog": "- تحديثات أمنية.",
   "notes": [
+    {
+      "version": "2.6.215",
+      "text": "- تحديثات أمنية."
+    },
     {
       "version": "2.6.214",
       "text": "- تحديثات أمنية."
@@ -160,10 +164,6 @@
     {
       "version": "2.6.176",
       "text": "- التقارير ← الفواتير: «تصدير إكسيل» بقى ملف Excel منسق (عنوان باسم المدير والفترة، أعمدة مظبوطة، راس ثابت بفلتر، ترتيب بالتاريخ، وسطر إجمالي) بدل ملف CSV اللي كان بيفتح مكركب."
-    },
-    {
-      "version": "2.6.175",
-      "text": "- صفحة المشتركين: راس الأعمدة المثبتة (المشترك، الرصيد…) كان مش باين في الوضع الفاتح — بقى أبيض على أزرق زي باقي الأعمدة."
     }
   ]
 }
