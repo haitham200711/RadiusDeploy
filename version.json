@@ -1,10 +1,14 @@
 {
-  "version": "2.6.225",
-  "git_commit": "06154e5",
-  "package_url": "https://github.com/haitham200711/RadiusDeploy/releases/download/v2.6.225/radius-streamnet_2.6.225_amd64.deb",
+  "version": "2.6.226",
+  "git_commit": "e27099f",
+  "package_url": "https://github.com/haitham200711/RadiusDeploy/releases/download/v2.6.226/radius-streamnet_2.6.226_amd64.deb",
   "release_date": "2026-12-26",
   "changelog": "- تحديثات أمنية.",
   "notes": [
+    {
+      "version": "2.6.226",
+      "text": "- تحديثات أمنية."
+    },
     {
       "version": "2.6.225",
       "text": "- تحديثات أمنية."
@@ -159,10 +163,6 @@
     },
     {
       "version": "2.6.187",
-      "text": "- تحديثات أمنية."
-    },
-    {
-      "version": "2.6.186",
       "text": "- تحديثات أمنية."
     }
   ]
